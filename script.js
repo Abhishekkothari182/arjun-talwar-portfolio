@@ -41,3 +41,15 @@ document.querySelectorAll(".shot").forEach((shot) =>
 const closeBox = () => { box.hidden = true; boxImg.src = ""; };
 box.addEventListener("click", (e) => { if (e.target !== boxImg) closeBox(); });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeBox(); });
+
+// Click-to-play video thumbnails (loads the embed only when clicked)
+document.querySelectorAll(".vplay").forEach((btn) =>
+  btn.addEventListener("click", () => {
+    const frame = document.createElement("iframe");
+    frame.src = btn.dataset.embed;
+    frame.title = btn.getAttribute("aria-label").replace(/^Play /, "");
+    frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    frame.allowFullscreen = true;
+    btn.replaceWith(frame);
+  })
+);
